@@ -918,26 +918,12 @@ function repositoryVanDezeSite() {
   return { eigenaar, repo };
 }
 
-/** Is dit een testversie? (de repository heeft "test" in de naam) */
-function isTestversie(repo) {
-  return /test/i.test(repo || "");
-}
-
 async function startBeheer() {
   const site = repositoryVanDezeSite();
   if (site) {
     $("gh-eigenaar").value = site.eigenaar;
     $("gh-repo").value = site.repo;
   }
-  if (isTestversie($("gh-repo").value)) {
-    document.body.classList.add("testversie");
-    const melding = document.createElement("div");
-    melding.className = "melding waarschuwing testversie-melding";
-    melding.textContent = "TESTVERSIE – wijzigingen hier gaan naar de test-repository \"" + $("gh-repo").value +
-      "\". De echte Podcaststudio van de kinderen verandert niet.";
-    $("hoofd").prepend(melding);
-  }
-
   if (typeof CONFIG === "undefined") {
     $("laad-fout").textContent = "config.js kon niet worden geladen. Staat er een tikfout in? Herstel config.js op GitHub (vorige versie bij History).";
     $("laad-fout").hidden = false;

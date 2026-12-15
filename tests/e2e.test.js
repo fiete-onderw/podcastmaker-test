@@ -1212,7 +1212,7 @@ async function main() {
     await context.close();
   });
 
-  await test("bedieningspaneel herkent de repository uit het adres; testsite toont TESTVERSIE", async () => {
+  await test("bedieningspaneel herkent de repository uit het adres; geen testmelding", async () => {
     const context = await browser.newContext({ ignoreHTTPSErrors: true });
     // Doe alsof de bestanden op GitHub Pages staan (zowel de echte als de testsite).
     await context.route("https://fiete-onderw.github.io/**", (route) => {
@@ -1226,9 +1226,10 @@ async function main() {
     await pagina.waitForSelector("#sectie-groepen");
     assert.strictEqual(await pagina.inputValue("#gh-eigenaar"), "fiete-onderw");
     assert.strictEqual(await pagina.inputValue("#gh-repo"), "podcastmaker-test");
-    assert.match(await pagina.textContent(".testversie-melding"), /TESTVERSIE/);
+    assert.strictEqual(await pagina.$(".testversie-melding"), null);
     await pagina.goto("https://fiete-onderw.github.io/podcastmaker-test/");
-    await pagina.waitForSelector(".testversie-melding");
+    await pagina.waitForSelector("#kop-start");
+    assert.strictEqual(await pagina.$(".testversie-melding"), null);
 
     await pagina.goto("https://fiete-onderw.github.io/podcastmaker/beheer.html");
     await pagina.waitForSelector("#sectie-groepen");
