@@ -306,7 +306,10 @@ async function leesTeksten() {
     const sleutel = el.dataset.tekst;
     if (gevonden.has(sleutel)) return;
     const isPre = el.tagName === "PRE";
-    const ruw = el.dataset.tekstAttr ? el.getAttribute(el.dataset.tekstAttr) : el.textContent;
+    // Vetgedrukte woorden worden **zo** geschreven, zodat ze vet blijven.
+    const kopieEl = el.cloneNode(true);
+    kopieEl.querySelectorAll("strong, b").forEach((vet) => vet.replaceWith("**" + vet.textContent + "**"));
+    const ruw = el.dataset.tekstAttr ? el.getAttribute(el.dataset.tekstAttr) : kopieEl.textContent;
     gevonden.set(sleutel, isPre ? ruw.trim() : ruw.replace(/\s+/g, " ").trim());
   });
   // Teksten die de app zelf maakt (zoals de mail).
@@ -508,7 +511,9 @@ function bouwFormulier() {
     if (sectie.sectie.startsWith("Teksten")) {
       const tip = document.createElement("p");
       tip.className = "tip";
-      tip.textContent = "Maak je een vak leeg, dan komt de standaardtekst terug.";
+      tip.textContent = "Maak je een vak leeg, dan komt de standaardtekst terug. Zet woorden tussen " +
+        "**twee sterretjes** om ze vet te maken. Staat er \"meester\" in een standaardtekst, dan zien de " +
+        "kinderen daar vanzelf wat je bij Namen → \"Hoe kinderen de leerkracht noemen\" hebt ingevuld.";
       blok.append(tip);
     }
     const raster = document.createElement("div");

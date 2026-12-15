@@ -54,7 +54,7 @@ const CONFIG = {
 
   // Naam van de leerkrachten. Bijvoorbeeld in 'is nu bij meester Gijs en
   // meester Ruben'.
-  LEERKRACHTEN: "Sofie",
+  LEERKRACHTEN: "juf Sofie",
 
   // Geluidskwaliteit. Hoger = beter geluid, maar grotere bestanden.
   AUDIO_BITS_PER_SECONDE: 64000,
@@ -65,7 +65,7 @@ const CONFIG = {
 
   // Hoe kinderen de leerkracht noemen. Bijvoorbeeld 'de meester' of 'de juf',
   // in 'Vraag de meester om hulp'.
-  LEERKRACHT_AANSPREEKVORM: "Sofie",
+  LEERKRACHT_AANSPREEKVORM: "juf Sofie",
 
   // Standaard lettergrootte autocue (pixels). Kinderen kunnen het zelf nog
   // groter of kleiner maken.
@@ -97,13 +97,7 @@ const CONFIG = {
   // Eigen teksten op de schermen. Staat een tekst hier niet, dan gebruikt de
   // app de standaardtekst.
   TEKSTEN: {
-    "groep-label": "Jullie namen",
     "titel-voorbeeld": "Bijvoorbeeld: Het feest van de doden",
-    "uitleg-tekst": "Zet op elke regel eerst wie er praat, dan een dubbele punt (:), en dan wat diegene zegt. Bijvoorbeeld: \n",
-    "voorbeeld-script": "Sanne: Vandaag gaan wij het hebben over het feest van de doden\nJos: Ja, dit hebben wij onderzocht.\nPim: Eerst beginnen we met ... (inleiding van jullie onderwerp)",
-    "stilte-melding": "🔇 We horen bijna niets. Praten jullie hard genoeg en dicht bij de Chromebook? Beweegt de groene balk niet? Vraag dan de juf. ",
-    "knop-inleveren": "✓ Inleveren bij juf",
-    "gmail-intro": "Zo komt jullie podcast bij de juf. Doe de stappen één voor één.",
-    "mail-aanhef": "Hallo Sofie,"
+    "voorbeeld-script": "Sanne: Vandaag gaan wij het hebben over het feest van de doden\nJos: Ja, dit hebben wij onderzocht.\nPim: Eerst beginnen we met ... (inleiding van jullie onderwerp)"
   }
 };
